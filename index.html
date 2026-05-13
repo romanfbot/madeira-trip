@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madeira Trip Planner | 22-27 May 2026</title>
+  <meta name="description" content="Mobile-first Madeira travel planner for 22-26 May 2026 with day tabs, collapsible sections, and offline-friendly single-file design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF6B35;
+      --orange-deep: #d94d1f;
+      --teal: #004E64;
+      --teal-soft: #0f6a7d;
+      --cream: #fff9f3;
+      --sand: #f8ede0;
+      --ink: #18313d;
+      --muted: #5f7179;
+      --card: rgba(255, 255, 255, 0.92);
+      --border: rgba(0, 78, 100, 0.12);
+      --shadow: 0 18px 42px rgba(0, 45, 58, 0.15);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --tab-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 107, 53, 0.2), transparent 36%),
+        radial-gradient(circle at top right, rgba(0, 78, 100, 0.16), transparent 32%),
+        linear-gradient(180deg, #fff8f1 0%, #f8fbfc 38%, #fff 100%);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    summary {
+      font: inherit;
+    }
+
+    .page-shell {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      padding: 28px 18px 18px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(0, 22, 28, 0.18) 0%, rgba(0, 30, 39, 0.32) 36%, rgba(0, 42, 54, 0.76) 100%),
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80&auto=format&fit=crop") center/cover;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -5% -8% auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255, 190, 110, 0.54), rgba(255, 107, 53, 0));
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    .hero-content {
+      width: 100%;
+      color: white;
+      padding: 18px;
+      border-radius: 28px;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff5eb;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.4rem, 8vw, 4.75rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-content p {
+      margin: 0;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-pill {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 12px 0;
+      margin-top: -18px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(84px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 50, 64, 0.12);
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-button {
+      border: 0;
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: transparent;
+      color: var(--teal);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 180ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tab-button span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .tab-button.active {
+      color: white;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--teal) 100%);
+      box-shadow: 0 10px 22px rgba(0, 78, 100, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .content {
+      padding: 18px 12px 0;
+    }
+
+    .day-panel {
+      display: none;
+      animation: panelIn 300ms ease;
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .day-card,
+    .summary-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .day-header {
+      position: relative;
+      padding: 20px 18px 22px;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .day-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.82) 0%, rgba(0, 78, 100, 0.88) 100%);
+      z-index: -1;
+    }
+
+    .day-header.arrival {
+      background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .day-header.mountains {
+      background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .day-header.east {
+      background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .day-header.west {
+      background-image: url("https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .day-header.finale {
+      background-image: url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .day-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .day-header h2 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.7rem, 6vw, 2.9rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .day-subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+      max-width: 38rem;
+    }
+
+    .day-stats {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-chip {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.92rem;
+    }
+
+    .day-body,
+    .summary-body {
+      padding: 14px;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+
+    details.section {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 253, 253, 0.92));
+      overflow: hidden;
+    }
+
+    details[open].section {
+      box-shadow: 0 10px 24px rgba(0, 78, 100, 0.08);
+    }
+
+    .section summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 78, 100, 0.08);
+      transition: transform 180ms ease, background 180ms ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+      background: rgba(255, 107, 53, 0.16);
+    }
+
+    .section-content {
+      padding: 0 12px 12px;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .activity-item,
+    .restaurant-card,
+    .note-card {
+      border-radius: 18px;
+      padding: 13px 14px;
+    }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      background: white;
+      border: 1px solid rgba(0, 78, 100, 0.08);
+    }
+
+    .activity-icon,
+    .restaurant-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), rgba(0, 78, 100, 0.12));
+    }
+
+    .activity-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .activity-detail,
+    .micro-copy {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .restaurant-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 244, 238, 0.96));
+      border: 1px solid rgba(255, 107, 53, 0.1);
+    }
+
+    .note-card {
+      background: linear-gradient(135deg, rgba(0, 78, 100, 0.08), rgba(255, 107, 53, 0.08));
+      border: 1px solid rgba(0, 78, 100, 0.08);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.12), rgba(255, 204, 118, 0.18));
+      border-left: 4px solid var(--orange);
+      color: #6a3a28;
+      line-height: 1.5;
+    }
+
+    .tip-box strong {
+      color: var(--orange-deep);
+    }
+
+    .summary-card .day-header {
+      background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=80&auto=format&fit=crop");
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-box {
+      border-radius: 20px;
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--border);
+    }
+
+    .summary-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--teal);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      padding: 18px 14px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        min-height: 76vh;
+        padding: 36px 28px 28px;
+      }
+
+      .hero-content,
+      .day-body,
+      .summary-body {
+        padding: 22px;
+      }
+
+      .day-header {
+        padding: 26px 24px 28px;
+      }
+
+      .content,
+      .tabs-wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero-meta,
+      .day-stats,
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .accordion {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+
+      .accordion .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tabs {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .hero-meta {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .hero {
+        min-height: auto;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .tabs-wrap {
+        position: static;
+        margin-top: 0;
+      }
+
+      .tabs {
+        display: none;
+      }
+
+      .day-panel {
+        display: block !important;
+        animation: none;
+        break-inside: avoid;
+      }
+
+      details.section {
+        break-inside: avoid;
+      }
+
+      details.section .section-content {
+        display: block !important;
+      }
+
+      details.section summary {
+        cursor: default;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Atlantic escape · Madeira plan</div>
+        <h1>Madeira<br>22-27 May</h1>
+        <p>Airport-open excitement, mountain dawns, black-sand swims, and one last soft landing before the night flight. Built for a phone, usable in a rental car queue, and easy to print.</p>
+        <div class="hero-meta">
+          <div class="meta-pill"><strong>Trip window</strong><br>22-26 May 2026</div>
+          <div class="meta-pill"><strong>Driving</strong><br>~340-395 km total</div>
+          <div class="meta-pill"><strong>Hiking</strong><br>~7.5-8.5 hours total</div>
+          <div class="meta-pill"><strong>Weather mood</strong><br>18-22°C, coast + mountains daily</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="Trip days">
+        <button class="tab-button active" data-tab="day-22" aria-controls="day-22" aria-selected="true">22 May<span>Arrival</span></button>
+        <button class="tab-button" data-tab="day-23" aria-controls="day-23" aria-selected="false">23 May<span>Mountains</span></button>
+        <button class="tab-button" data-tab="day-24" aria-controls="day-24" aria-selected="false">24 May<span>East</span></button>
+        <button class="tab-button" data-tab="day-25" aria-controls="day-25" aria-selected="false">25 May<span>West</span></button>
+        <button class="tab-button" data-tab="day-26" aria-controls="day-26" aria-selected="false">26 May<span>Finale</span></button>
+        <button class="tab-button" data-tab="summary" aria-controls="summary" aria-selected="false">Summary<span>Checklist</span></button>
+      </nav>
+    </div>
+
+    <main class="content">
+      <section id="day-22" class="day-panel active" aria-labelledby="22 May">
+        <article class="day-card">
+          <div class="day-header arrival">
+            <div class="day-number">🌅 Day 1 · 22 May</div>
+            <h2>Soft Landing</h2>
+            <p class="day-subtitle">14:30-21:30. Ease into Madeira with cliff views, a fishing village, and an easy sunset promenade instead of trying to force a big first day.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Drive</strong><br>~30-35 km / ~1 hr</div>
+              <div class="stat-chip"><strong>Energy</strong><br>Light walking, low-friction evening</div>
+            </div>
+          </div>
+          <div class="day-body">
+            <div class="accordion">
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">📍 Plan</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="activity-list">
+                    <div class="activity-item">
+                      <div class="activity-icon">📍</div>
+                      <div><div class="activity-title">Cabo Girão viewpoint</div><div class="activity-detail">580 m glass platform. 30-45 min stop for immediate Atlantic drama without much effort.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">📍</div>
+                      <div><div class="activity-title">Câmara de Lobos</div><div class="activity-detail">Fishing village pause for harbor color, old boats, and a soft first taste of island pace.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏖️</div>
+                      <div><div class="activity-title">Praia Formosa sunset walk</div><div class="activity-detail">40-60 min promenade. Perfect decompression after the flight.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🍽️ Food & Drinks</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Il Basilico</div><div class="micro-copy">Dinner on a seaside terrace. Keep the pace calm and stay close to the water.</div></div>
+                    </div>
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍸</div>
+                      <div><div class="activity-title">SBH Terrace Bar</div><div class="micro-copy">360° rooftop drink if there is still energy left for one polished final stop.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section full-width" open>
+                <summary>
+                  <span class="summary-text">💡 Tip</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="tip-box"><strong>Keep it light after the flight.</strong> If the weather is bad, stay on the south coast and skip anything exposed.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="day-23" class="day-panel" aria-labelledby="23 May">
+        <article class="day-card">
+          <div class="day-header mountains">
+            <div class="day-number">🏔️ Day 2 · 23 May</div>
+            <h2>Mountains & Northeast</h2>
+            <p class="day-subtitle">05:45-20:45. The high-altitude sunrise day, balanced with an easy forest trail and a sweep down to Santana and the northeast coast.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Drive</strong><br>~80-90 km / 2-2.5 hr</div>
+              <div class="stat-chip"><strong>Hike</strong><br>PR11, 3 km easy, ~1.5 hr</div>
+            </div>
+          </div>
+          <div class="day-body">
+            <div class="accordion">
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🌄 Route</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="activity-list">
+                    <div class="activity-item">
+                      <div class="activity-icon">🌅</div>
+                      <div><div class="activity-title">Pico do Areeiro at dawn</div><div class="activity-detail">1818 m. Parking about 4€/hr. Aim for 45-60 min at first light.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🥾</div>
+                      <div><div class="activity-title">PR11 Vereda dos Balcões</div><div class="activity-detail">3 km, easy, 1.5 hr, around 880 m. Reliable scenic payoff without overcommitting.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🌲</div>
+                      <div><div class="activity-title">Ribeiro Frio forest zone</div><div class="activity-detail">Cool, green, sheltered, and a natural transition after the summit.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏘️</div>
+                      <div><div class="activity-title">Santana traditional houses</div><div class="activity-detail">Classic Madeira architecture stop before dropping toward the sea.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏖️</div>
+                      <div><div class="activity-title">Porto da Cruz / Alagoa Beach</div><div class="activity-detail">Black sand, coastal reset, and room for a slower late afternoon.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🍽️ Lunch Window</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">O Terraço</div><div class="micro-copy">Mountain panorama lunch if you want to stay high and scenic a little longer.</div></div>
+                    </div>
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Quinta do Furão</div><div class="micro-copy">Cliffside lunch alternative with a more cinematic coastal feel.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section full-width" open>
+                <summary>
+                  <span class="summary-text">💡 Tip</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="tip-box"><strong>If the mountains are foggy, swap with Day 24.</strong> PR11 is sheltered and usually still works even when the peaks are messy.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="day-24" class="day-panel" aria-labelledby="24 May">
+        <article class="day-card">
+          <div class="day-header east">
+            <div class="day-number">🌊 Day 3 · 24 May</div>
+            <h2>East Peninsula & Sea</h2>
+            <p class="day-subtitle">06:15-21:00. One of the boldest landscapes on the island: sunrise ridgelines, the São Lourenço peninsula, and sea-time built into the middle of the day.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Drive</strong><br>~80-90 km / ~2 hr</div>
+              <div class="stat-chip"><strong>Hike</strong><br>PR8, 6 km moderate, ~2.5 hr</div>
+            </div>
+          </div>
+          <div class="day-body">
+            <div class="accordion">
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🌅 Coastline Plan</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="activity-list">
+                    <div class="activity-item">
+                      <div class="activity-icon">🌅</div>
+                      <div><div class="activity-title">Ponta do Rosto sunrise</div><div class="activity-detail">Both coasts visible. Strong early payoff before the trail day properly starts.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🥾</div>
+                      <div><div class="activity-title">PR8 Ponta de São Lourenço</div><div class="activity-detail">6 km, moderate, 2.5 hr, 23-126 m. Exposed, sculptural, and worth the early start.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏊</div>
+                      <div><div class="activity-title">Cais do Sardinha natural swim</div><div class="activity-detail">Swim option at trail end. No facilities, so treat it as a simple wild-water stop.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏖️</div>
+                      <div><div class="activity-title">Alternative: Prainha</div><div class="activity-detail">Copper sand beach with facilities if you want an easier beach stop than the trail-end swim.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🤿</div>
+                      <div><div class="activity-title">Snorkeling: Caniçal or Garajau Marine Reserve</div><div class="activity-detail">Use whichever has calmer water and cleaner visibility that day.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🚶</div>
+                      <div><div class="activity-title">Machico Bay seaside walk</div><div class="activity-detail">Easy end-of-day leg stretch after the more exposed peninsula terrain.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🍽️ Lunch</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Inn & Art</div><div class="micro-copy">Panoramic sea terrace in Caniço. Best used as the reset point after the exposed morning.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section full-width" open>
+                <summary>
+                  <span class="summary-text">💡 Tip</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="tip-box"><strong>Start early to beat wind and heat on PR8.</strong> If it is too windy, turn this into more of a coastal swim-and-walk day.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="day-25" class="day-panel" aria-labelledby="25 May">
+        <article class="day-card">
+          <div class="day-header west">
+            <div class="day-number">🌋 Day 4 · 25 May</div>
+            <h2>West & Northwest Road Trip</h2>
+            <p class="day-subtitle">07:45-21:15. The longest driving day, but also the most varied: levada hiking, misty laurel forest, black sand, lava pools, and the big northwest coast sweep.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Drive</strong><br>~120-135 km / 3.5-4 hr</div>
+              <div class="stat-chip"><strong>Main hike</strong><br>PR6.1 Levada do Risco, 3 km easy, ~2 hr</div>
+            </div>
+          </div>
+          <div class="day-body">
+            <div class="accordion">
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🛣️ Road Trip Flow</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="activity-list">
+                    <div class="activity-item">
+                      <div class="activity-icon">🥾</div>
+                      <div><div class="activity-title">PR6.1 Levada do Risco</div><div class="activity-detail">3 km, easy, about 2 hr, 1288→1000 m. Main hike and the cleanest anchor for the day.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🥾</div>
+                      <div><div class="activity-title">Alt: PR6.2 Levada do Alecrim</div><div class="activity-detail">7 km, easy, about 2.5 hr if there is extra energy and weather is holding.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🌲</div>
+                      <div><div class="activity-title">Fanal</div><div class="activity-detail">Ancient laurel forest stop. Atmospheric even in mist, especially if the light is weird.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏖️</div>
+                      <div><div class="activity-title">Seixal Beach</div><div class="activity-detail">Black sand, green cliffs, clear water. One of the most photogenic swim stops on the island.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏊</div>
+                      <div><div class="activity-title">Porto Moniz lava pools</div><div class="activity-detail">Natural volcanic pool session if conditions and energy still cooperate.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">📸</div>
+                      <div><div class="activity-title">Ribeira da Janela viewpoint</div><div class="activity-detail">Quick dramatic stop before closing the loop back eastward.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🍽️ Lunch</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Lapa Bay</div><div class="micro-copy">Porto Moniz views. Best fit if you are leaning into the coastal pool segment.</div></div>
+                    </div>
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Restaurante Calamar</div><div class="micro-copy">Ocean terrace in São Vicente if you want the west day to feel longer and more scenic.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section full-width" open>
+                <summary>
+                  <span class="summary-text">💡 Tip</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="tip-box"><strong>This is the longest day.</strong> If the high plateau is foggy, skip Rabaçal and run a pure coast drive instead. The west is often the sunniest part of the island.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="day-26" class="day-panel" aria-labelledby="26 May">
+        <article class="day-card">
+          <div class="day-header finale">
+            <div class="day-number">🐋 Day 5 · 26 May</div>
+            <h2>Local Finale</h2>
+            <p class="day-subtitle">09:30-22:00. Keep the pressure off: one morning ocean booking, a few easy viewpoints, a village stop, and a final sunset before the 03:00 flight.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Drive</strong><br>~30-45 km / ~1 hr</div>
+              <div class="stat-chip"><strong>Rule</strong><br>No serious hiking today</div>
+            </div>
+          </div>
+          <div class="day-body">
+            <div class="accordion">
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🐬 Finale Plan</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="activity-list">
+                    <div class="activity-item">
+                      <div class="activity-icon">🐋</div>
+                      <div><div class="activity-title">Whale/dolphin cruise from Funchal Marina</div><div class="activity-detail">VMT 10:30-13:30 or Magic Dolphin. Book ahead. Morning slot is the safer choice.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🤿</div>
+                      <div><div class="activity-title">Alt: Garajau Beach snorkeling</div><div class="activity-detail">Use this if the boat is cancelled or sea conditions are poor.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">📸</div>
+                      <div><div class="activity-title">Eira do Serrado viewpoint</div><div class="activity-detail">1095 m and a broad look into the Curral das Freiras valley.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">📸</div>
+                      <div><div class="activity-title">Boca dos Namorados viewpoint</div><div class="activity-detail">1000 m. A clean paired stop with Eira do Serrado.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🏘️</div>
+                      <div><div class="activity-title">Curral das Freiras village</div><div class="activity-detail">Simple village pause between viewpoints and the coast.</div></div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon">🌅</div>
+                      <div><div class="activity-title">Final sunset</div><div class="activity-detail">Praia Formosa or Pico dos Barcelos depending on cloud cover and energy.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section" open>
+                <summary>
+                  <span class="summary-text">🍽️ Dinner</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Neptunus Bar</div><div class="micro-copy">Easy seaside dinner without turning the last evening into a project.</div></div>
+                    </div>
+                    <div class="restaurant-card">
+                      <div class="restaurant-icon">🍽️</div>
+                      <div><div class="activity-title">Inn & Art</div><div class="micro-copy">Return option if Day 24 made you want one more panoramic sea terrace meal.</div></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="section full-width" open>
+                <summary>
+                  <span class="summary-text">💡 Tip</span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="tip-box"><strong>Keep energy in reserve.</strong> Night flight is at 03:00, so this should feel local and low-friction, not ambitious.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="summary" class="day-panel" aria-labelledby="Summary">
+        <article class="summary-card">
+          <div class="day-header">
+            <div class="day-number">📋 Trip Summary</div>
+            <h2>Final Checks</h2>
+            <p class="day-subtitle">A single place for the practical bits: distance, weather, and the things worth booking or checking before each day starts.</p>
+            <div class="day-stats">
+              <div class="stat-chip"><strong>Total driving</strong><br>~340-395 km</div>
+              <div class="stat-chip"><strong>Total hiking</strong><br>~7.5-8.5 hr across 5 days</div>
+            </div>
+          </div>
+          <div class="summary-body">
+            <div class="summary-grid">
+              <div class="summary-box">
+                <h3>📋 Booking Checklist</h3>
+                <ul class="check-list">
+                  <li><span>✓</span><span>Check trail status before hiking at <strong>simplifica.madeira.gov.pt</strong>.</span></li>
+                  <li><span>✓</span><span>Book the whale cruise in advance, ideally the 10:30-13:30 window.</span></li>
+                  <li><span>✓</span><span>Check <strong>IPMA</strong> weather daily and be ready to swap mountain and coast days.</span></li>
+                </ul>
+              </div>
+              <div class="summary-box">
+                <h3>🌡️ Packing & Weather</h3>
+                <ul class="check-list">
+                  <li><span>🧥</span><span>Expect roughly 18-22°C overall, but mountain viewpoints can feel much colder in wind.</span></li>
+                  <li><span>🩱</span><span>Carry swimwear every day. Madeira keeps offering random beach and pool opportunities.</span></li>
+                  <li><span>👟</span><span>Bring one warm layer, trail shoes with grip, and a quick-dry towel for coastal pivots.</span></li>
+                </ul>
+              </div>
+              <div class="summary-box">
+                <h3>🧭 Best Swap Logic</h3>
+                <ul class="check-list">
+                  <li><span>☁️</span><span>Foggy summits: move Day 23 later and run the coast-heavy Day 24 first.</span></li>
+                  <li><span>💨</span><span>Windy east peninsula: reduce PR8 exposure and prioritize sheltered beaches or snorkeling.</span></li>
+                  <li><span>🌤️</span><span>Clear west forecast: protect Day 25. It is the biggest scenic payoff for a full driving day.</span></li>
+                </ul>
+              </div>
+              <div class="summary-box">
+                <h3>🎒 Trip Mood</h3>
+                <div class="micro-copy">This plan works best when you stay flexible. Madeira rewards fast weather decisions more than rigid reservations, especially for mountain visibility and exposed coastal hikes.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="footer-note">Made for quick thumb-scrolling, day-of swaps, and airport-gate excitement.</div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-button");
+    const panels = document.querySelectorAll(".day-panel");
+
+    function activateTab(targetId) {
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.tab === targetId;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === targetId);
+      });
+
+      const panel = document.getElementById(targetId);
+      if (panel) {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll("details.section").forEach((section) => {
+      section.addEventListener("toggle", () => {
+        if (!section.open) {
+          section.style.boxShadow = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
