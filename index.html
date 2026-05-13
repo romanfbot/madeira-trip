@@ -318,6 +318,21 @@
       padding: 14px;
     }
 
+    .day-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .day-gallery img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 10px 22px rgba(0, 45, 58, 0.16);
+    }
+
     .accordion {
       display: grid;
       gap: 12px;
@@ -418,6 +433,15 @@
       color: var(--muted);
       line-height: 1.45;
       font-size: 0.95rem;
+    }
+
+    .place-photo {
+      width: 100%;
+      border-radius: 16px;
+      margin: 8px 0 12px;
+      object-fit: cover;
+      max-height: 220px;
+      box-shadow: 0 10px 22px rgba(0, 45, 58, 0.16);
     }
 
     .restaurant-grid {
@@ -528,6 +552,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .day-gallery img {
+        height: 134px;
+      }
+
       .accordion {
         grid-template-columns: 1.15fr 0.85fr;
         align-items: start;
@@ -628,6 +656,11 @@
             </div>
           </div>
           <div class="day-body">
+            <div class="day-gallery" aria-label="Day 22 highlights">
+              <img src="https://images.unsplash.com/photo-1603796846097-be49958f4084?w=800&q=80&auto=format&fit=crop" alt="Cabo Girão glass skywalk above the ocean">
+              <img src="https://images.unsplash.com/photo-1583033168525-9f6b3a5e3e00?w=800&q=80&auto=format&fit=crop" alt="Câmara de Lobos fishing village and harbor">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop" alt="Praia Formosa beach at sunset">
+            </div>
             <div class="accordion">
               <details class="section" open>
                 <summary>
@@ -638,15 +671,15 @@
                   <div class="activity-list">
                     <div class="activity-item">
                       <div class="activity-icon">📍</div>
-                      <div><div class="activity-title">Cabo Girão viewpoint</div><div class="activity-detail">580 m glass platform. 30-45 min stop for immediate Atlantic drama without much effort.</div></div>
+                      <div><div class="activity-title">Cabo Girão viewpoint</div><img class="place-photo" src="https://images.unsplash.com/photo-1603796846097-be49958f4084?w=800&q=80&auto=format&fit=crop" alt="Cabo Girão glass skywalk and Atlantic cliffs"><div class="activity-detail">580 m glass platform. 30-45 min stop for immediate Atlantic drama without much effort.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">📍</div>
-                      <div><div class="activity-title">Câmara de Lobos</div><div class="activity-detail">Fishing village pause for harbor color, old boats, and a soft first taste of island pace.</div></div>
+                      <div><div class="activity-title">Câmara de Lobos</div><img class="place-photo" src="https://images.unsplash.com/photo-1583033168525-9f6b3a5e3e00?w=800&q=80&auto=format&fit=crop" alt="Câmara de Lobos fishing village and colorful boats"><div class="activity-detail">Fishing village pause for harbor color, old boats, and a soft first taste of island pace.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏖️</div>
-                      <div><div class="activity-title">Praia Formosa sunset walk</div><div class="activity-detail">40-60 min promenade. Perfect decompression after the flight.</div></div>
+                      <div><div class="activity-title">Praia Formosa sunset walk</div><img class="place-photo" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop" alt="Praia Formosa beach at sunset"><div class="activity-detail">40-60 min promenade. Perfect decompression after the flight.</div></div>
                     </div>
                   </div>
                 </div>
@@ -697,6 +730,11 @@
             </div>
           </div>
           <div class="day-body">
+            <div class="day-gallery" aria-label="Day 23 highlights">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80&auto=format&fit=crop" alt="Pico do Areeiro sunrise mountain peaks">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&auto=format&fit=crop" alt="Levada forest walk through green woodland">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&auto=format&fit=crop" alt="Santana traditional thatched houses">
+            </div>
             <div class="accordion">
               <details class="section" open>
                 <summary>
@@ -707,23 +745,23 @@
                   <div class="activity-list">
                     <div class="activity-item">
                       <div class="activity-icon">🌅</div>
-                      <div><div class="activity-title">Pico do Areeiro at dawn</div><div class="activity-detail">1818 m. Parking about 4€/hr. Aim for 45-60 min at first light.</div></div>
+                      <div><div class="activity-title">Pico do Areeiro at dawn</div><img class="place-photo" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80&auto=format&fit=crop" alt="Sunrise over Pico do Areeiro peaks"><div class="activity-detail">1818 m. Parking about 4€/hr. Aim for 45-60 min at first light.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🥾</div>
-                      <div><div class="activity-title">PR11 Vereda dos Balcões</div><div class="activity-detail">3 km, easy, 1.5 hr, around 880 m. Reliable scenic payoff without overcommitting.</div></div>
+                      <div><div class="activity-title">PR11 Vereda dos Balcões</div><img class="place-photo" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&auto=format&fit=crop" alt="Forest path for the PR11 levada walk"><div class="activity-detail">3 km, easy, 1.5 hr, around 880 m. Reliable scenic payoff without overcommitting.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🌲</div>
-                      <div><div class="activity-title">Ribeiro Frio forest zone</div><div class="activity-detail">Cool, green, sheltered, and a natural transition after the summit.</div></div>
+                      <div><div class="activity-title">Ribeiro Frio forest zone</div><img class="place-photo" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&auto=format&fit=crop" alt="Dense green forest around Ribeiro Frio"><div class="activity-detail">Cool, green, sheltered, and a natural transition after the summit.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏘️</div>
-                      <div><div class="activity-title">Santana traditional houses</div><div class="activity-detail">Classic Madeira architecture stop before dropping toward the sea.</div></div>
+                      <div><div class="activity-title">Santana traditional houses</div><img class="place-photo" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&auto=format&fit=crop" alt="Santana traditional thatched houses in Madeira"><div class="activity-detail">Classic Madeira architecture stop before dropping toward the sea.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏖️</div>
-                      <div><div class="activity-title">Porto da Cruz / Alagoa Beach</div><div class="activity-detail">Black sand, coastal reset, and room for a slower late afternoon.</div></div>
+                      <div><div class="activity-title">Porto da Cruz / Alagoa Beach</div><img class="place-photo" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" alt="Dark sand beach near Porto da Cruz and Alagoa"><div class="activity-detail">Black sand, coastal reset, and room for a slower late afternoon.</div></div>
                     </div>
                   </div>
                 </div>
@@ -774,6 +812,11 @@
             </div>
           </div>
           <div class="day-body">
+            <div class="day-gallery" aria-label="Day 24 highlights">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" alt="Ponta de São Lourenço coastal cliffs">
+              <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80&auto=format&fit=crop" alt="Prainha natural beach and sea">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop" alt="Clear blue water for Garajau snorkeling">
+            </div>
             <div class="accordion">
               <details class="section" open>
                 <summary>
@@ -784,27 +827,27 @@
                   <div class="activity-list">
                     <div class="activity-item">
                       <div class="activity-icon">🌅</div>
-                      <div><div class="activity-title">Ponta do Rosto sunrise</div><div class="activity-detail">Both coasts visible. Strong early payoff before the trail day properly starts.</div></div>
+                      <div><div class="activity-title">Ponta do Rosto sunrise</div><img class="place-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" alt="Sunrise over the eastern coastal cliffs at Ponta do Rosto"><div class="activity-detail">Both coasts visible. Strong early payoff before the trail day properly starts.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🥾</div>
-                      <div><div class="activity-title">PR8 Ponta de São Lourenço</div><div class="activity-detail">6 km, moderate, 2.5 hr, 23-126 m. Exposed, sculptural, and worth the early start.</div></div>
+                      <div><div class="activity-title">PR8 Ponta de São Lourenço</div><img class="place-photo" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80&auto=format&fit=crop" alt="Coastline view along the PR8 hike"><div class="activity-detail">6 km, moderate, 2.5 hr, 23-126 m. Exposed, sculptural, and worth the early start.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏊</div>
-                      <div><div class="activity-title">Cais do Sardinha natural swim</div><div class="activity-detail">Swim option at trail end. No facilities, so treat it as a simple wild-water stop.</div></div>
+                      <div><div class="activity-title">Cais do Sardinha natural swim</div><img class="place-photo" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop" alt="Clear coastal water for swimming at Cais do Sardinha"><div class="activity-detail">Swim option at trail end. No facilities, so treat it as a simple wild-water stop.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏖️</div>
-                      <div><div class="activity-title">Alternative: Prainha</div><div class="activity-detail">Copper sand beach with facilities if you want an easier beach stop than the trail-end swim.</div></div>
+                      <div><div class="activity-title">Alternative: Prainha</div><img class="place-photo" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80&auto=format&fit=crop" alt="Prainha natural beach with calm water"><div class="activity-detail">Copper sand beach with facilities if you want an easier beach stop than the trail-end swim.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🤿</div>
-                      <div><div class="activity-title">Snorkeling: Caniçal or Garajau Marine Reserve</div><div class="activity-detail">Use whichever has calmer water and cleaner visibility that day.</div></div>
+                      <div><div class="activity-title">Snorkeling: Caniçal or Garajau Marine Reserve</div><img class="place-photo" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop" alt="Clear blue water for snorkeling in Garajau Marine Reserve"><div class="activity-detail">Use whichever has calmer water and cleaner visibility that day.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🚶</div>
-                      <div><div class="activity-title">Machico Bay seaside walk</div><div class="activity-detail">Easy end-of-day leg stretch after the more exposed peninsula terrain.</div></div>
+                      <div><div class="activity-title">Machico Bay seaside walk</div><img class="place-photo" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80&auto=format&fit=crop" alt="Seaside beach view near Machico Bay"><div class="activity-detail">Easy end-of-day leg stretch after the more exposed peninsula terrain.</div></div>
                     </div>
                   </div>
                 </div>
@@ -851,6 +894,11 @@
             </div>
           </div>
           <div class="day-body">
+            <div class="day-gallery" aria-label="Day 25 highlights">
+              <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800&q=80&auto=format&fit=crop" alt="Fanal laurel forest in mist">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80&auto=format&fit=crop" alt="Porto Moniz lava pools from above">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" alt="Seixal black sand beach and cliffs">
+            </div>
             <div class="accordion">
               <details class="section" open>
                 <summary>
@@ -861,27 +909,27 @@
                   <div class="activity-list">
                     <div class="activity-item">
                       <div class="activity-icon">🥾</div>
-                      <div><div class="activity-title">PR6.1 Levada do Risco</div><div class="activity-detail">3 km, easy, about 2 hr, 1288→1000 m. Main hike and the cleanest anchor for the day.</div></div>
+                      <div><div class="activity-title">PR6.1 Levada do Risco</div><img class="place-photo" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&auto=format&fit=crop" alt="Green levada forest trail at Risco"><div class="activity-detail">3 km, easy, about 2 hr, 1288→1000 m. Main hike and the cleanest anchor for the day.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🥾</div>
-                      <div><div class="activity-title">Alt: PR6.2 Levada do Alecrim</div><div class="activity-detail">7 km, easy, about 2.5 hr if there is extra energy and weather is holding.</div></div>
+                      <div><div class="activity-title">Alt: PR6.2 Levada do Alecrim</div><img class="place-photo" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&auto=format&fit=crop" alt="Forest path along Levada do Alecrim"><div class="activity-detail">7 km, easy, about 2.5 hr if there is extra energy and weather is holding.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🌲</div>
-                      <div><div class="activity-title">Fanal</div><div class="activity-detail">Ancient laurel forest stop. Atmospheric even in mist, especially if the light is weird.</div></div>
+                      <div><div class="activity-title">Fanal</div><img class="place-photo" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800&q=80&auto=format&fit=crop" alt="Ancient laurel trees in fog at Fanal"><div class="activity-detail">Ancient laurel forest stop. Atmospheric even in mist, especially if the light is weird.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏖️</div>
-                      <div><div class="activity-title">Seixal Beach</div><div class="activity-detail">Black sand, green cliffs, clear water. One of the most photogenic swim stops on the island.</div></div>
+                      <div><div class="activity-title">Seixal Beach</div><img class="place-photo" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" alt="Seixal black sand beach with lush cliffs"><div class="activity-detail">Black sand, green cliffs, clear water. One of the most photogenic swim stops on the island.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏊</div>
-                      <div><div class="activity-title">Porto Moniz lava pools</div><div class="activity-detail">Natural volcanic pool session if conditions and energy still cooperate.</div></div>
+                      <div><div class="activity-title">Porto Moniz lava pools</div><img class="place-photo" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80&auto=format&fit=crop" alt="Porto Moniz lava pools seen from above"><div class="activity-detail">Natural volcanic pool session if conditions and energy still cooperate.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">📸</div>
-                      <div><div class="activity-title">Ribeira da Janela viewpoint</div><div class="activity-detail">Quick dramatic stop before closing the loop back eastward.</div></div>
+                      <div><div class="activity-title">Ribeira da Janela viewpoint</div><img class="place-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" alt="Ribeira da Janela coastal rock formations and viewpoint"><div class="activity-detail">Quick dramatic stop before closing the loop back eastward.</div></div>
                     </div>
                   </div>
                 </div>
@@ -932,6 +980,11 @@
             </div>
           </div>
           <div class="day-body">
+            <div class="day-gallery" aria-label="Day 26 highlights">
+              <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800&q=80&auto=format&fit=crop" alt="Boat on the water for whale and dolphin watching from Funchal">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80&auto=format&fit=crop" alt="Curral das Freiras valley from above">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop" alt="Clear water at Garajau for snorkeling">
+            </div>
             <div class="accordion">
               <details class="section" open>
                 <summary>
@@ -942,27 +995,27 @@
                   <div class="activity-list">
                     <div class="activity-item">
                       <div class="activity-icon">🐋</div>
-                      <div><div class="activity-title">Whale/dolphin cruise from Funchal Marina</div><div class="activity-detail">VMT 10:30-13:30 or Magic Dolphin. Book ahead. Morning slot is the safer choice.</div></div>
+                      <div><div class="activity-title">Whale/dolphin cruise from Funchal Marina</div><img class="place-photo" src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800&q=80&auto=format&fit=crop" alt="Whale and dolphin watching boat departing from Funchal"><div class="activity-detail">VMT 10:30-13:30 or Magic Dolphin. Book ahead. Morning slot is the safer choice.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🤿</div>
-                      <div><div class="activity-title">Alt: Garajau Beach snorkeling</div><div class="activity-detail">Use this if the boat is cancelled or sea conditions are poor.</div></div>
+                      <div><div class="activity-title">Alt: Garajau Beach snorkeling</div><img class="place-photo" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop" alt="Clear turquoise water for snorkeling at Garajau"><div class="activity-detail">Use this if the boat is cancelled or sea conditions are poor.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">📸</div>
-                      <div><div class="activity-title">Eira do Serrado viewpoint</div><div class="activity-detail">1095 m and a broad look into the Curral das Freiras valley.</div></div>
+                      <div><div class="activity-title">Eira do Serrado viewpoint</div><img class="place-photo" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80&auto=format&fit=crop" alt="View over Curral das Freiras valley from Eira do Serrado"><div class="activity-detail">1095 m and a broad look into the Curral das Freiras valley.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">📸</div>
-                      <div><div class="activity-title">Boca dos Namorados viewpoint</div><div class="activity-detail">1000 m. A clean paired stop with Eira do Serrado.</div></div>
+                      <div><div class="activity-title">Boca dos Namorados viewpoint</div><img class="place-photo" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80&auto=format&fit=crop" alt="Mountain valley panorama from Boca dos Namorados"><div class="activity-detail">1000 m. A clean paired stop with Eira do Serrado.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🏘️</div>
-                      <div><div class="activity-title">Curral das Freiras village</div><div class="activity-detail">Simple village pause between viewpoints and the coast.</div></div>
+                      <div><div class="activity-title">Curral das Freiras village</div><img class="place-photo" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80&auto=format&fit=crop" alt="Curral das Freiras valley and village nestled in the mountains"><div class="activity-detail">Simple village pause between viewpoints and the coast.</div></div>
                     </div>
                     <div class="activity-item">
                       <div class="activity-icon">🌅</div>
-                      <div><div class="activity-title">Final sunset</div><div class="activity-detail">Praia Formosa or Pico dos Barcelos depending on cloud cover and energy.</div></div>
+                      <div><div class="activity-title">Final sunset</div><img class="place-photo" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop" alt="Beach sunset for the final evening in Madeira"><div class="activity-detail">Praia Formosa or Pico dos Barcelos depending on cloud cover and energy.</div></div>
                     </div>
                   </div>
                 </div>
